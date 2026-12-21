@@ -1,7 +1,14 @@
 import { useState } from 'react';
-import { NAV_LINKS } from '../data/wulfData';
+import { NAV_LINKS } from '../data/navigation';
 
-export default function Header({ bagCount, onActionNotice, isDark, onToggleTheme }) {
+export default function Header({
+  bagCount,
+  onActionNotice,
+  onOpenBag,
+  isDark,
+  onToggleTheme,
+  onNavigateHome,
+}) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -54,6 +61,7 @@ export default function Header({ bagCount, onActionNotice, isDark, onToggleTheme
               <a
                 key={item.label}
                 href={item.href}
+                onClick={() => onNavigateHome?.()}
                 className="font-label text-label-lg uppercase text-light-on-surface dark:text-dark-on-surface hover:opacity-65 transition-opacity duration-state-change whitespace-nowrap"
               >
                 {item.label}
@@ -80,6 +88,7 @@ export default function Header({ bagCount, onActionNotice, isDark, onToggleTheme
           <div className="flex items-center justify-center">
             <a
               href="#top"
+              onClick={() => onNavigateHome?.()}
               className="inline-flex items-center justify-center gap-0 text-light-on-surface dark:text-dark-on-surface hover:opacity-75 transition-opacity duration-state-change"
               aria-label="WULF BJJ GEAR"
             >
@@ -144,8 +153,8 @@ export default function Header({ bagCount, onActionNotice, isDark, onToggleTheme
             </button>
             <button
               type="button"
-              aria-label="Shopping bag"
-              onClick={() => onActionNotice(`Shopping bag: ${bagCount} item${bagCount === 1 ? '' : 's'}`)}
+              aria-label={`Shopping bag (${bagCount} item${bagCount === 1 ? '' : 's'})`}
+              onClick={() => onOpenBag?.()}
               className="relative inline-flex items-center justify-center w-10 h-10 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface rounded-none transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary"
             >
               <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
@@ -169,7 +178,10 @@ export default function Header({ bagCount, onActionNotice, isDark, onToggleTheme
             <a
               key={item.label}
               href={item.href}
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onNavigateHome?.();
+              }}
               className="font-label text-label-lg uppercase text-light-on-surface dark:text-dark-on-surface py-xs hover:opacity-65 transition-opacity duration-state-change"
             >
               {item.label}
@@ -177,7 +189,10 @@ export default function Header({ bagCount, onActionNotice, isDark, onToggleTheme
           ))}
           <a
             href="#competitor-selection"
-            onClick={() => setMobileMenuOpen(false)}
+            onClick={() => {
+              setMobileMenuOpen(false);
+              onNavigateHome?.();
+            }}
             className="font-label text-label-lg uppercase text-light-on-surface dark:text-dark-on-surface py-xs hover:opacity-65 transition-opacity duration-state-change"
           >
             Wulf Team

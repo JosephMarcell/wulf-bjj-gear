@@ -1,4 +1,4 @@
-import { FAQS } from '../data/wulfData';
+import { FAQS } from '../data/faqs';
 
 export default function FaqSection() {
   return (

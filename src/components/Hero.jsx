@@ -1,24 +1,50 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import WulfLoader from './WulfLoader';
 
 export default function Hero() {
   const [introDone, setIntroDone] = useState(false);
+  const [loopKey, setLoopKey] = useState(0);
+  const videoRef = useRef(null);
+  const timerRef = useRef(null);
 
-  useEffect(() => {
+  const scheduleIntroHide = useCallback(() => {
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+    }
     const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const delay = prefersReducedMotion ? 200 : 1400;
-    const timer = setTimeout(() => {
+    const delay = prefersReducedMotion ? 200 : 2000;
+    timerRef.current = setTimeout(() => {
       setIntroDone(true);
     }, delay);
-    return () => clearTimeout(timer);
   }, []);
+
+  useEffect(() => {
+    scheduleIntroHide();
+    return () => {
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+      }
+    };
+  }, [scheduleIntroHide]);
+
+  const handleVideoEnded = () => {
+    setIntroDone(false);
+    setLoopKey((prev) => prev + 1);
+    if (videoRef.current) {
+      videoRef.current.currentTime = 0;
+      videoRef.current.play().catch(() => {});
+    }
+    scheduleIntroHide();
+  };
 
   return (
     <section className="relative w-full bg-light-inverse-surface dark:bg-dark-surface-container-lowest overflow-hidden">
       <video
+        ref={videoRef}
         autoPlay
-        loop
         muted
         playsInline
+        onEnded={handleVideoEnded}
         aria-label="WULF BJJ GEAR hero highlight video"
         className="hero-motion opacity-70 w-full min-h-[520px] md:min-h-[620px] max-h-[680px] object-cover object-center block"
       >
@@ -52,24 +78,7 @@ export default function Hero() {
       </div>
 
       {/* Initial Brand Emblem Intro Overlay */}
-      <div
-        aria-hidden="true"
-        className={`absolute inset-0 z-20 bg-light-primary dark:bg-dark-surface-container-lowest flex items-center justify-center transition-opacity duration-500 ease-out ${
-          introDone ? 'opacity-0 pointer-events-none' : 'opacity-100'
-        }`}
-      >
-        <svg
-          viewBox="0 0 32 32"
-          className={`wulf-emblem-intro w-24 h-24 md:w-28 md:h-28 text-light-on-primary dark:text-dark-primary fill-current transition-transform duration-500 ease-out ${
-            introDone ? 'scale-105' : 'scale-100'
-          }`}
-        >
-          <path
-            fillRule="evenodd"
-            d="M30.0,17.52L23.5,14.11L25.93,13.69L20.42,11.49L20.79,6.81L15.56,10.69L9.25,12.56L7.89,14.67L2.0,16.96L3.31,19.2L5.88,21.07L12.1,21.45L15.74,25.19L25.28,17.89L30.0,17.85Z M14.06,12.84L12.14,15.51L9.57,14.95L13.97,12.8Z M15.93,6.81L11.68,11.12L15.14,10.09L15.88,9.53Z"
-          />
-        </svg>
-      </div>
+      <WulfLoader visible={!introDone} animationKey={loopKey} />
     </section>
   );
 }

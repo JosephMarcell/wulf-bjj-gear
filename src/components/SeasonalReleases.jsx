@@ -1,4 +1,4 @@
-import { SEASON_DROPS } from '../data/wulfData';
+import { SEASON_DROPS } from '../data/seasons';
 
 export default function SeasonalReleases() {
   return (

@@ -1,6 +1,7 @@
-import { CORE_PRODUCTS } from '../data/wulfData';
+import { CORE_PRODUCTS } from '../data/products';
+import ProductCard from './ProductCard';
 
-export default function CoreCollection({ onQuickAdd }) {
+export default function CoreCollection({ onQuickAdd, onSelectProduct }) {
   return (
     <section
       id="rashguards"
@@ -16,34 +17,23 @@ export default function CoreCollection({ onQuickAdd }) {
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-md items-stretch">
-        {CORE_PRODUCTS.map((product) => (
-          <div
+        {CORE_PRODUCTS.map((product, index) => (
+          <ProductCard
             key={product.id}
-            className={`group flex flex-col gap-sm h-full ${product.colSpanClass || ''}`}
-          >
-            <div className="relative bg-light-surface-container-low dark:bg-dark-surface-container-low border border-transparent dark:border-dark-outline-variant aspect-[3/4] overflow-hidden">
-              <img
-                src={product.image}
-                alt={product.alt}
-                className="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105"
-              />
-              <button
-                type="button"
-                onClick={() => onQuickAdd(product.name)}
-                className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 absolute bottom-sm left-sm right-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary py-sm px-md font-label text-label-md uppercase tracking-wider transition-opacity duration-state-change hover:bg-light-primary-container dark:hover:opacity-85"
-              >
-                + Quick Add
-              </button>
-            </div>
-            <div className="flex flex-col gap-xs pt-xs">
-              <h3 className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-snug">
-                {product.name}
-              </h3>
-              <span className="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
-                {product.price}
-              </span>
-            </div>
-          </div>
+            id={product.id}
+            name={product.name}
+            price={product.price}
+            image={product.image}
+            alt={product.alt}
+            sizes={product.sizes}
+            onSelect={onSelectProduct}
+            onQuickAdd={onQuickAdd}
+            className={
+              index === CORE_PRODUCTS.length - 1 && CORE_PRODUCTS.length % 2 === 1
+                ? 'col-span-2 sm:col-span-1'
+                : ''
+            }
+          />
         ))}
       </div>
 
