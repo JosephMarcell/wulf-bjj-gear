@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { NAV_LINKS } from '../data/navigation';
+import WulfWordmark from './WulfWordmark';
 
 export default function Header({
   bagCount,
@@ -22,16 +23,16 @@ export default function Header({
     <header className="w-full bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant sticky top-0 z-30 transition-colors duration-state-change">
       {/* Top Black Utility & Announcement Bar */}
       <div className="w-full bg-light-primary dark:bg-dark-surface-container-lowest text-light-on-primary dark:text-dark-on-surface border-b border-transparent dark:border-dark-outline-variant">
-        <div className="max-w-7xl mx-auto px-lg md:px-xl py-xs flex items-center justify-between gap-md">
+        <div className="max-w-7xl mx-auto px-md md:px-xl py-xs flex items-center justify-between gap-sm md:gap-md">
           <div className="hidden lg:block w-48" aria-hidden="true" />
-          <p className="font-label text-label-md uppercase tracking-wider text-light-on-primary dark:text-dark-on-surface text-center flex-1">
+          <p className="font-label text-[10px] sm:text-label-md uppercase tracking-wider text-light-on-primary dark:text-dark-on-surface text-left sm:text-center flex-1 truncate">
             Create an account and get 500 Pack Points
           </p>
-          <div className="flex items-center justify-end gap-md shrink-0">
+          <div className="flex items-center justify-end gap-sm md:gap-md shrink-0">
             <button
               type="button"
               onClick={() => onActionNotice('Currency: IDR RP')}
-              className="inline-flex items-center gap-sm px-sm py-xs border border-light-outline dark:border-dark-outline text-light-on-primary dark:text-dark-on-surface font-label text-label-md uppercase tracking-wider hover:opacity-80 transition-opacity duration-state-change"
+              className="inline-flex items-center gap-xs sm:gap-sm px-xs sm:px-sm py-xs border border-light-outline dark:border-dark-outline text-light-on-primary dark:text-dark-on-surface font-label text-[10px] sm:text-label-md uppercase tracking-wider hover:opacity-80 transition-opacity duration-state-change"
             >
               <span>IDR RP</span>
               <span className="material-symbols-outlined text-body-md" aria-hidden="true">
@@ -53,7 +54,7 @@ export default function Header({
       </div>
 
       {/* Main Single-Row Header: Left Nav | Center WULF Lockup | Right Search & Actions */}
-      <div className="max-w-7xl mx-auto px-lg md:px-xl py-sm">
+      <div className="max-w-7xl mx-auto px-md md:px-xl py-xs sm:py-sm">
         <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-md">
           {/* Left: Primary Category Navigation */}
           <nav className="hidden lg:flex items-center justify-start gap-md xl:gap-lg" aria-label="Main navigation">
@@ -92,18 +93,13 @@ export default function Header({
               className="inline-flex items-center justify-center gap-0 text-light-on-surface dark:text-dark-on-surface hover:opacity-75 transition-opacity duration-state-change"
               aria-label="WULF BJJ GEAR"
             >
-              <svg viewBox="0 0 32 32" className="w-16 h-16 fill-current shrink-0" aria-hidden="true">
+              <svg viewBox="0 0 32 32" className="w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16 fill-current shrink-0" aria-hidden="true">
                 <path
                   fillRule="evenodd"
                   d="M30.0,17.52L23.5,14.11L25.93,13.69L20.42,11.49L20.79,6.81L15.56,10.69L9.25,12.56L7.89,14.67L2.0,16.96L3.31,19.2L5.88,21.07L12.1,21.45L15.74,25.19L25.28,17.89L30.0,17.85Z M14.06,12.84L12.14,15.51L9.57,14.95L13.97,12.8Z M15.93,6.81L11.68,11.12L15.14,10.09L15.88,9.53Z"
                 />
               </svg>
-              <svg viewBox="0 0 184 38" className="h-6 w-auto fill-current shrink-0" role="img" aria-label="WULF">
-                <path d="M0 0H11.5L18.5 23.5L25 0H33L39.5 23.5L46.5 0H58L45.5 38H34L29 19L24 38H12.5L0 0Z" />
-                <path d="M59.5 0H70.5V27H92.5V0H103.5V38H67.5L59.5 30V0Z" />
-                <path d="M105 0H116V27.5H142L136 38H105V0Z" />
-                <path d="M143.5 0H184L178 10.5H154.5V15.5H175L169.5 25.5H154.5V38H143.5V0Z" />
-              </svg>
+              <WulfWordmark className="h-4 sm:h-5 md:h-6 w-auto fill-current shrink-0" />
             </a>
           </div>
 
@@ -145,7 +141,7 @@ export default function Header({
               type="button"
               aria-label="Account"
               onClick={() => onActionNotice('Account portal coming soon')}
-              className="inline-flex items-center justify-center w-10 h-10 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface rounded-none transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary"
+              className="hidden md:inline-flex items-center justify-center w-10 h-10 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface rounded-none transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary"
             >
               <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
                 person
@@ -155,7 +151,7 @@ export default function Header({
               type="button"
               aria-label={`Shopping bag (${bagCount} item${bagCount === 1 ? '' : 's'})`}
               onClick={() => onOpenBag?.()}
-              className="relative inline-flex items-center justify-center w-10 h-10 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface rounded-none transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary"
+              className="hidden md:inline-flex relative items-center justify-center w-10 h-10 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface rounded-none transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary"
             >
               <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
                 shopping_bag
@@ -171,9 +167,28 @@ export default function Header({
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
         <nav
-          className="lg:hidden border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface px-lg py-md flex flex-col gap-sm"
+          className="lg:hidden border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface px-md sm:px-lg py-md flex flex-col gap-sm"
           aria-label="Mobile navigation"
         >
+          <form
+            onSubmit={(e) => {
+              handleSearchSubmit(e);
+              setMobileMenuOpen(false);
+            }}
+            className="md:hidden flex items-center gap-xs px-sm py-sm mb-xs border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-none"
+          >
+            <span className="material-symbols-outlined text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">
+              search
+            </span>
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              aria-label="Search gear"
+              placeholder="SEARCH"
+              className="w-full bg-transparent border-0 p-0 font-label text-label-md uppercase tracking-wider text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:outline-none focus:ring-0"
+            />
+          </form>
           {NAV_LINKS.map((item) => (
             <a
               key={item.label}
@@ -197,6 +212,31 @@ export default function Header({
           >
             Wulf Team
           </a>
+          <div className="md:hidden border-t border-light-outline-variant dark:border-dark-outline-variant pt-sm mt-xs flex items-center justify-between gap-md">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onActionNotice('Account portal coming soon');
+              }}
+              className="inline-flex items-center gap-xs font-label text-label-md uppercase tracking-wider text-light-on-surface dark:text-dark-on-surface py-xs"
+            >
+              <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                person
+              </span>
+              <span>Account</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenBag?.();
+              }}
+              className="inline-flex items-center gap-xs font-label text-label-md uppercase tracking-wider text-light-on-surface dark:text-dark-on-surface py-xs"
+            >
+              <span>Bag ({bagCount})</span>
+            </button>
+          </div>
         </nav>
       )}
     </header>

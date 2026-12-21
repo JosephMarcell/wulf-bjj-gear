@@ -120,7 +120,7 @@ export default function ProductCard({
                 aria-label={
                   addedSize ? `${name} size ${addedSize} added to bag` : `Quick add ${name}`
                 }
-                className="w-full inline-flex items-center justify-center gap-xs bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary py-sm px-md font-label text-label-md uppercase tracking-wider transition-opacity duration-state-change hover:bg-light-primary-container dark:hover:opacity-85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary"
+                className="w-full inline-flex items-center justify-center gap-xs bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary py-xs sm:py-sm px-sm sm:px-md font-label text-[10px] sm:text-label-md uppercase tracking-wider transition-opacity duration-state-change hover:bg-light-primary-container dark:hover:opacity-85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary"
               >
                 {addedSize ? (
                   <>

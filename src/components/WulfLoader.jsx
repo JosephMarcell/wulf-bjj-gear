@@ -14,7 +14,7 @@ export default function WulfLoader({
       role={isLoading ? 'status' : undefined}
       aria-live={isLoading ? 'polite' : undefined}
       aria-hidden={isLoading ? undefined : 'true'}
-      className={`${positionClass} bg-light-primary dark:bg-dark-surface-container-lowest flex items-center justify-center transition-opacity ${transitionDurationClass} ease-out ${
+      className={`${positionClass} bg-light-surface dark:bg-dark-surface-container-lowest flex items-center justify-center transition-opacity ${transitionDurationClass} ease-out ${
         visible ? 'opacity-100' : 'opacity-0 pointer-events-none'
       }`}
     >
@@ -23,7 +23,7 @@ export default function WulfLoader({
         key={animationKey}
         viewBox="0 0 32 32"
         aria-hidden="true"
-        className={`${emblemAnimationClass} w-24 h-24 md:w-28 md:h-28 text-light-on-primary dark:text-dark-primary fill-current transition-transform ${transitionDurationClass} ease-out ${
+        className={`${emblemAnimationClass} w-24 h-24 md:w-28 md:h-28 text-light-primary dark:text-dark-primary fill-current transition-transform ${transitionDurationClass} ease-out ${
           visible ? 'scale-100' : 'scale-105'
         }`}
       >
