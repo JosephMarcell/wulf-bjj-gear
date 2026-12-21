@@ -8,9 +8,6 @@ export default function CoreCollection({ onQuickAdd, onSelectProduct, onShopAll 
       className="max-w-7xl mx-auto px-lg md:px-xl py-2xl border-t border-light-outline-variant dark:border-dark-outline-variant"
     >
       <div className="flex flex-col gap-xs mb-xl">
-        <span className="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-widest">
-          00 · Core Collection
-        </span>
         <h2 className="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface uppercase tracking-tight">
           The Core Drop. Every Category.
         </h2>

@@ -17,9 +17,6 @@ export default function NewsletterSection({ onSubscribe }) {
     >
       <div className="max-w-7xl mx-auto px-lg md:px-xl flex flex-col md:flex-row md:items-center justify-between gap-xl">
         <div className="flex flex-col gap-xs max-w-xl">
-          <span className="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-widest">
-            03 · Dispatch
-          </span>
           <h2 className="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface uppercase tracking-tight">
             Join The Pack.
           </h2>

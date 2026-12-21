@@ -3,11 +3,11 @@ import { PRODUCTS } from '../data/products';
 import ProductCard from './ProductCard';
 
 const COLLECTION_FILTERS = [
-  { id: 'all', label: 'All', kicker: 'Full Catalog', heading: 'All Products.' },
-  { id: 'new', label: 'New Arrivals', kicker: 'New Arrivals', heading: 'Fresh Off The Line.' },
-  { id: 'core', label: 'Core', kicker: '00 · Core Collection', heading: 'The Core Drop.' },
-  { id: 'ranked', label: 'Ranked', kicker: '02 · IBJJF Ranked Series', heading: 'Ranked Competitor.' },
-  { id: 'sale', label: 'Sale', kicker: 'Archive Sale', heading: 'Last Chance Prices.' },
+  { id: 'all', label: 'All', heading: 'All Products.' },
+  { id: 'new', label: 'New Arrivals', heading: 'Fresh Off The Line.' },
+  { id: 'core', label: 'Core', heading: 'The Core Drop.' },
+  { id: 'ranked', label: 'Ranked', heading: 'Ranked Competitor.' },
+  { id: 'sale', label: 'Sale', heading: 'Last Chance Prices.' },
 ];
 
 const CATEGORY_FILTERS = [
@@ -106,9 +106,6 @@ export default function AllProductsPage({
       <section className="max-w-7xl mx-auto px-lg md:px-xl py-2xl">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-md pb-xl border-b border-light-outline-variant dark:border-dark-outline-variant">
           <div className="flex flex-col gap-xs">
-            <span className="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-widest">
-              {activeCollectionMeta.kicker}
-            </span>
             <h1 className="font-headline text-headline-lg md:text-display-md text-light-on-surface dark:text-dark-on-surface uppercase tracking-tight">
               {activeCollectionMeta.heading}
             </h1>
