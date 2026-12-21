@@ -43,7 +43,7 @@ export default function NewsletterSection({ onSubscribe }) {
           />
           <button
             type="submit"
-            className="inline-flex items-center justify-center bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-xl py-md rounded-none uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-light-primary-container dark:hover:bg-dark-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary"
+            className="inline-flex items-center justify-center bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-xl py-md rounded-none uppercase tracking-wider transition-all duration-state-change ease-state-change hover:bg-light-primary-container dark:hover:opacity-85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary"
           >
             <span className="font-label text-label-lg font-bold">Subscribe</span>
           </button>

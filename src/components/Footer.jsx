@@ -20,19 +20,19 @@ export default function Footer() {
           </span>
           <a
             href="#rashguards"
-            className="font-body text-body-md text-light-outline-variant dark:text-dark-on-surface-variant hover:text-light-inverse-on-surface dark:hover:text-dark-primary transition-colors duration-state-change"
+            className="font-body text-body-md text-light-outline-variant dark:text-dark-on-surface-variant hover:text-light-inverse-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change"
           >
             Long Sleeve
           </a>
           <a
             href="#rashguards"
-            className="font-body text-body-md text-light-outline-variant dark:text-dark-on-surface-variant hover:text-light-inverse-on-surface dark:hover:text-dark-primary transition-colors duration-state-change"
+            className="font-body text-body-md text-light-outline-variant dark:text-dark-on-surface-variant hover:text-light-inverse-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change"
           >
             Short Sleeve
           </a>
           <a
             href="#rashguards"
-            className="font-body text-body-md text-light-outline-variant dark:text-dark-on-surface-variant hover:text-light-inverse-on-surface dark:hover:text-dark-primary transition-colors duration-state-change"
+            className="font-body text-body-md text-light-outline-variant dark:text-dark-on-surface-variant hover:text-light-inverse-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change"
           >
             Grappling Spats
           </a>
@@ -44,19 +44,19 @@ export default function Footer() {
           </span>
           <a
             href="#craft"
-            className="font-body text-body-md text-light-outline-variant dark:text-dark-on-surface-variant hover:text-light-inverse-on-surface dark:hover:text-dark-primary transition-colors duration-state-change"
+            className="font-body text-body-md text-light-outline-variant dark:text-dark-on-surface-variant hover:text-light-inverse-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change"
           >
             Size Guide
           </a>
           <a
             href="#craft"
-            className="font-body text-body-md text-light-outline-variant dark:text-dark-on-surface-variant hover:text-light-inverse-on-surface dark:hover:text-dark-primary transition-colors duration-state-change"
+            className="font-body text-body-md text-light-outline-variant dark:text-dark-on-surface-variant hover:text-light-inverse-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change"
           >
             Shipping &amp; Returns
           </a>
           <a
             href="#craft"
-            className="font-body text-body-md text-light-outline-variant dark:text-dark-on-surface-variant hover:text-light-inverse-on-surface dark:hover:text-dark-primary transition-colors duration-state-change"
+            className="font-body text-body-md text-light-outline-variant dark:text-dark-on-surface-variant hover:text-light-inverse-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change"
           >
             Care Instructions
           </a>

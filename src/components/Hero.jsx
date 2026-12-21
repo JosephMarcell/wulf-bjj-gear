@@ -26,23 +26,23 @@ export default function Hero() {
       </video>
 
       {/* Hero Text Overlay */}
-      <div className="absolute inset-0 bg-light-primary/40 flex items-end">
+      <div className="absolute inset-0 bg-light-primary/40 dark:bg-dark-surface-container-lowest/40 flex items-end">
         <div
-          className={`w-full max-w-7xl mx-auto px-lg md:px-xl py-2xl md:py-3xl flex flex-col sm:flex-row sm:items-end justify-between gap-lg transition-all duration-surface-enter ease-surface-enter ${
+          className={`w-full max-w-7xl mx-auto px-lg md:px-xl py-3xl md:py-4xl flex flex-col sm:flex-row sm:items-end justify-between gap-lg transition-all duration-surface-enter ease-surface-enter ${
             introDone ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
           }`}
         >
-          <div className="flex flex-col items-start gap-md max-w-xl">
-            <span className="font-label text-label-md text-light-on-primary uppercase">
+          <div className="flex flex-col items-start gap-md max-w-3xl">
+            <span className="font-label text-label-md text-light-on-primary dark:text-dark-primary uppercase">
               WULF BJJ GEAR
             </span>
-            <h1 className="font-display text-display-lg-mobile md:text-display-lg text-light-on-primary uppercase text-balance">
-              Built for mat
+            <h1 className="font-display text-display-md md:text-[72px] md:leading-[78px] md:tracking-[-0.02em] text-light-on-primary dark:text-dark-primary uppercase text-balance">
+              Built for performance
             </h1>
             <div className="pt-sm">
               <a
                 href="#rashguards"
-                className="inline-flex items-center justify-center bg-light-on-primary text-light-primary px-xl py-md rounded-none uppercase tracking-wider transition-opacity duration-state-change ease-state-change hover:opacity-85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary"
+                className="inline-flex items-center justify-center bg-light-on-primary dark:bg-dark-primary text-light-primary dark:text-dark-on-primary px-xl py-md rounded-none uppercase tracking-wider transition-opacity duration-state-change ease-state-change hover:opacity-85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary dark:focus-visible:outline-dark-primary"
               >
                 <span className="font-label text-label-lg font-bold">SHOP NOW</span>
               </a>
@@ -54,13 +54,13 @@ export default function Hero() {
       {/* Initial Brand Emblem Intro Overlay */}
       <div
         aria-hidden="true"
-        className={`absolute inset-0 z-20 bg-light-primary flex items-center justify-center transition-opacity duration-500 ease-out ${
+        className={`absolute inset-0 z-20 bg-light-primary dark:bg-dark-surface-container-lowest flex items-center justify-center transition-opacity duration-500 ease-out ${
           introDone ? 'opacity-0 pointer-events-none' : 'opacity-100'
         }`}
       >
         <svg
           viewBox="0 0 32 32"
-          className={`wulf-emblem-intro w-24 h-24 md:w-28 md:h-28 text-light-on-primary fill-current transition-transform duration-500 ease-out ${
+          className={`wulf-emblem-intro w-24 h-24 md:w-28 md:h-28 text-light-on-primary dark:text-dark-primary fill-current transition-transform duration-500 ease-out ${
             introDone ? 'scale-105' : 'scale-100'
           }`}
         >

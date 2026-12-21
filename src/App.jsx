@@ -5,6 +5,7 @@ import CoreCollection from './components/CoreCollection';
 import EditorialSplit from './components/EditorialSplit';
 import SeasonalReleases from './components/SeasonalReleases';
 import CompetitorSelection from './components/CompetitorSelection';
+import RankedSeries from './components/RankedSeries';
 import FaqSection from './components/FaqSection';
 import NewsletterSection from './components/NewsletterSection';
 import Footer from './components/Footer';
@@ -44,12 +45,12 @@ export default function App() {
       />
 
       <main id="top" className="flex-1">
-        <div className="w-full bg-light-primary dark:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary-container border-t border-light-primary-container dark:border-dark-outline-variant" />
         <Hero />
         <CoreCollection onQuickAdd={handleQuickAdd} />
         <EditorialSplit />
         <SeasonalReleases />
         <CompetitorSelection />
+        <RankedSeries onQuickAdd={handleQuickAdd} />
         <FaqSection />
         <NewsletterSection onSubscribe={handleSubscribe} />
       </main>

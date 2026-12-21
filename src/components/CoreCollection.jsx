@@ -21,7 +21,7 @@ export default function CoreCollection({ onQuickAdd }) {
             key={product.id}
             className={`group flex flex-col gap-sm h-full ${product.colSpanClass || ''}`}
           >
-            <div className="relative bg-light-surface-container-low dark:bg-dark-surface-container-low aspect-[3/4] overflow-hidden">
+            <div className="relative bg-light-surface-container-low dark:bg-dark-surface-container-low border border-transparent dark:border-dark-outline-variant aspect-[3/4] overflow-hidden">
               <img
                 src={product.image}
                 alt={product.alt}
@@ -30,7 +30,7 @@ export default function CoreCollection({ onQuickAdd }) {
               <button
                 type="button"
                 onClick={() => onQuickAdd(product.name)}
-                className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 absolute bottom-sm left-sm right-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary py-sm px-md font-label text-label-md uppercase tracking-wider transition-opacity duration-state-change hover:bg-light-primary-container dark:hover:bg-dark-secondary"
+                className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 absolute bottom-sm left-sm right-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary py-sm px-md font-label text-label-md uppercase tracking-wider transition-opacity duration-state-change hover:bg-light-primary-container dark:hover:opacity-85"
               >
                 + Quick Add
               </button>
@@ -50,7 +50,7 @@ export default function CoreCollection({ onQuickAdd }) {
       <div className="flex justify-center pt-xl">
         <a
           href="#seasons"
-          className="inline-flex items-center justify-center bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-2xl py-md rounded-none uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-light-primary-container dark:hover:bg-dark-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary"
+          className="inline-flex items-center justify-center bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-2xl py-md rounded-none uppercase tracking-wider transition-all duration-state-change ease-state-change hover:bg-light-primary-container dark:hover:opacity-85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary"
         >
           <span className="font-label text-label-lg font-bold">Shop All</span>
         </a>

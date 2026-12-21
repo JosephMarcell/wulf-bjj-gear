@@ -46,6 +46,45 @@ export const CORE_PRODUCTS = [
   },
 ];
 
+export const RANKED_PRODUCTS = [
+  {
+    id: 'ranked-white',
+    name: 'Competitor White Belt Rashguard',
+    price: '$64',
+    image: '/images/wulf_black_white_belt_rashguard.jpg',
+    alt: 'Competitor White Belt Rashguard',
+  },
+  {
+    id: 'ranked-blue',
+    name: 'Competitor Blue Belt Rashguard',
+    price: '$64',
+    image: '/images/wulf_black_blue_belt_rashguard.jpg',
+    alt: 'Competitor Blue Belt Rashguard',
+  },
+  {
+    id: 'ranked-purple',
+    name: 'Competitor Purple Belt Rashguard',
+    price: '$64',
+    image: '/images/wulf_black_purple_belt_rashguard.jpg',
+    alt: 'Competitor Purple Belt Rashguard',
+  },
+  {
+    id: 'ranked-brown',
+    name: 'Competitor Brown Belt Rashguard',
+    price: '$64',
+    image: '/images/wulf_black_brown_belt_rashguard.jpg',
+    alt: 'Competitor Brown Belt Rashguard',
+  },
+  {
+    id: 'ranked-black',
+    name: 'Competitor Black Belt Rashguard',
+    price: '$64',
+    image: '/images/wulf_black_red_belt_rashguard.jpg',
+    alt: 'Competitor Black Belt Rashguard',
+    colSpanClass: 'col-span-2 sm:col-span-1',
+  },
+];
+
 export const SEASON_DROPS = [
   {
     id: 'new-shade',

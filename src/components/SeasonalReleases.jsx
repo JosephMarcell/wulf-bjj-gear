@@ -19,9 +19,9 @@ export default function SeasonalReleases() {
         {SEASON_DROPS.map((drop) => (
           <div key={drop.id} className="flex flex-col gap-md h-full">
             <div
-              className={`relative aspect-[3/4] overflow-hidden group ${
+              className={`relative aspect-[3/4] overflow-hidden group border border-transparent dark:border-dark-outline-variant ${
                 drop.isIconCard
-                  ? 'bg-light-primary dark:bg-dark-surface-container-lowest border border-transparent dark:border-dark-outline-variant flex items-center justify-center p-xl'
+                  ? 'bg-light-primary dark:bg-dark-surface-container-lowest flex items-center justify-center p-xl'
                   : 'bg-light-surface-container-low dark:bg-dark-surface-container-low'
               }`}
             >
@@ -40,7 +40,7 @@ export default function SeasonalReleases() {
             </h3>
             <a
               href="#rashguards"
-              className="mt-auto w-full inline-flex items-center justify-center bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-lg py-md rounded-none uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-light-primary-container dark:hover:bg-dark-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary"
+              className="mt-auto w-full inline-flex items-center justify-center bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-lg py-md rounded-none uppercase tracking-wider transition-all duration-state-change ease-state-change hover:bg-light-primary-container dark:hover:opacity-85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary"
             >
               <span className="font-label text-label-lg font-bold">Shop Now</span>
             </a>
