@@ -19,8 +19,7 @@ export default function Hero() {
         loop
         muted
         playsInline
-        poster="/images/hero_wulf_guard_pass.jpg"
-        aria-label="BJJ athlete executing a pressure guard pass wearing WULF black and pink chevron rashguard and matte black No-Gi shorts"
+        aria-label="WULF BJJ GEAR hero highlight video"
         className="hero-motion opacity-70 w-full min-h-[520px] md:min-h-[620px] max-h-[680px] object-cover object-center block"
       >
         <source src="/videos/hero_loop.mp4" type="video/mp4" />
