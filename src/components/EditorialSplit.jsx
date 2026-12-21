@@ -1,4 +1,4 @@
-export default function EditorialSplit() {
+export default function EditorialSplit({ onShopNewArrivals, onShopSale }) {
   return (
     <section
       id="craft"
@@ -24,15 +24,16 @@ export default function EditorialSplit() {
               The latest 240 GSM rashguards, spats, and No-Gi shorts. First in, first gone.
             </p>
             <div className="pt-sm">
-              <a
-                href="#rashguards"
+              <button
+                type="button"
+                onClick={() => onShopNewArrivals?.()}
                 className="inline-flex items-center justify-center gap-sm bg-light-on-primary dark:bg-dark-primary text-light-primary dark:text-dark-on-primary px-xl py-md rounded-none uppercase tracking-wider transition-opacity duration-state-change ease-state-change hover:opacity-85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary dark:focus-visible:outline-dark-primary"
               >
                 <span className="font-label text-label-lg font-bold">Shop New Arrivals</span>
                 <span className="material-symbols-outlined text-body-md" aria-hidden="true">
                   arrow_forward
                 </span>
-              </a>
+              </button>
             </div>
           </div>
         </div>
@@ -56,15 +57,16 @@ export default function EditorialSplit() {
               Final markdowns on select rashguards and No-Gi kits. While stock lasts.
             </p>
             <div className="pt-sm">
-              <a
-                href="#rashguards"
+              <button
+                type="button"
+                onClick={() => onShopSale?.()}
                 className="inline-flex items-center justify-center gap-sm bg-light-on-primary dark:bg-dark-primary text-light-primary dark:text-dark-on-primary px-xl py-md rounded-none uppercase tracking-wider transition-opacity duration-state-change ease-state-change hover:opacity-85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary dark:focus-visible:outline-dark-primary"
               >
                 <span className="font-label text-label-lg font-bold">Shop Sale</span>
                 <span className="material-symbols-outlined text-body-md" aria-hidden="true">
                   arrow_forward
                 </span>
-              </a>
+              </button>
             </div>
           </div>
         </div>

@@ -4,11 +4,13 @@ import Hero from './components/Hero';
 import CoreCollection from './components/CoreCollection';
 import EditorialSplit from './components/EditorialSplit';
 import SeasonalReleases from './components/SeasonalReleases';
+import NoGiKitsSection from './components/NoGiKitsSection';
 import CompetitorSelection from './components/CompetitorSelection';
 import RankedSeries from './components/RankedSeries';
 import FaqSection from './components/FaqSection';
 import NewsletterSection from './components/NewsletterSection';
 import Footer from './components/Footer';
+import AllProductsPage from './components/AllProductsPage';
 import ProductDetailPage from './components/ProductDetailPage';
 import BagDrawer from './components/BagDrawer';
 import WulfLoader from './components/WulfLoader';
@@ -28,8 +30,11 @@ export default function App() {
     }
   });
   const [isBagOpen, setIsBagOpen] = useState(false);
+  const [activePage, setActivePage] = useState('home');
+  const [allProductsFilter, setAllProductsFilter] = useState('all');
   const [selectedProductId, setSelectedProductId] = useState(null);
   const [isOpeningProduct, setIsOpeningProduct] = useState(false);
+  const [loaderLabel, setLoaderLabel] = useState('Loading product details...');
   const [productLoaderKey, setProductLoaderKey] = useState(0);
   const switchTimerRef = useRef(null);
   const hideTimerRef = useRef(null);
@@ -132,17 +137,18 @@ export default function App() {
 
   useEffect(() => clearProductTimers, [clearProductTimers]);
 
-  const handleSelectProduct = useCallback(
-    (productId) => {
+  const runPageTransition = useCallback(
+    (onSwitch, label = 'Loading...') => {
       clearProductTimers();
       const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
       const revealDelay = prefersReducedMotion ? 150 : 750;
 
+      setLoaderLabel(label);
       setProductLoaderKey((prev) => prev + 1);
       setIsOpeningProduct(true);
 
       switchTimerRef.current = setTimeout(() => {
-        setSelectedProductId(productId);
+        onSwitch();
         window.scrollTo({ top: 0, behavior: 'auto' });
 
         hideTimerRef.current = setTimeout(() => {
@@ -153,10 +159,37 @@ export default function App() {
     [clearProductTimers],
   );
 
-  const handleBackToCollection = useCallback(() => {
+  const handleSelectProduct = useCallback(
+    (productId) => {
+      runPageTransition(() => {
+        setSelectedProductId(productId);
+      }, 'Loading product details...');
+    },
+    [runPageTransition],
+  );
+
+  const handleOpenAllProducts = useCallback(
+    (filter = 'all') => {
+      runPageTransition(() => {
+        setSelectedProductId(null);
+        setAllProductsFilter(filter);
+        setActivePage('all-products');
+      }, 'Loading catalog...');
+    },
+    [runPageTransition],
+  );
+
+  const handleBackFromProduct = useCallback(() => {
     clearProductTimers();
     setIsOpeningProduct(false);
     setSelectedProductId(null);
+  }, [clearProductTimers]);
+
+  const handleBackToHome = useCallback(() => {
+    clearProductTimers();
+    setIsOpeningProduct(false);
+    setSelectedProductId(null);
+    setActivePage('home');
   }, [clearProductTimers]);
 
   const handleSubscribe = useCallback(() => {}, []);
@@ -172,7 +205,7 @@ export default function App() {
         onOpenBag={() => setIsBagOpen(true)}
         isDark={isDark}
         onToggleTheme={handleToggleTheme}
-        onNavigateHome={handleBackToCollection}
+        onNavigateHome={handleBackToHome}
       />
 
       <main id="top" className="flex-1">
@@ -181,20 +214,36 @@ export default function App() {
             key={selectedProduct.id}
             product={selectedProduct}
             relatedProducts={relatedProducts}
-            onBack={handleBackToCollection}
+            onBack={handleBackFromProduct}
             onAddToBag={handleAddToBag}
+            onQuickAdd={handleQuickAdd}
+            onSelectProduct={handleSelectProduct}
+          />
+        ) : activePage === 'all-products' ? (
+          <AllProductsPage
+            key={allProductsFilter}
+            initialFilter={allProductsFilter}
+            onBack={handleBackToHome}
             onQuickAdd={handleQuickAdd}
             onSelectProduct={handleSelectProduct}
           />
         ) : (
           <>
-            <Hero />
+            <Hero onShopNow={() => handleOpenAllProducts('all')} />
             <CoreCollection
               onQuickAdd={handleQuickAdd}
               onSelectProduct={handleSelectProduct}
+              onShopAll={() => handleOpenAllProducts('all')}
             />
-            <EditorialSplit />
-            <SeasonalReleases />
+            <EditorialSplit
+              onShopNewArrivals={() => handleOpenAllProducts('new')}
+              onShopSale={() => handleOpenAllProducts('sale')}
+            />
+            <SeasonalReleases onShopNow={() => handleOpenAllProducts('all')} />
+            <NoGiKitsSection
+              onQuickAdd={handleQuickAdd}
+              onSelectProduct={handleSelectProduct}
+            />
             <CompetitorSelection />
             <RankedSeries
               onQuickAdd={handleQuickAdd}
@@ -225,7 +274,7 @@ export default function App() {
         isLoading
         visible={isOpeningProduct}
         animationKey={productLoaderKey}
-        label="Loading product details..."
+        label={loaderLabel}
       />
     </div>
   );

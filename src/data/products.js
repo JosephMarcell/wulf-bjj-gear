@@ -22,10 +22,18 @@ const CATEGORY_SPECS = {
     { label: 'Protection', value: 'Mat-Burn & Friction Shield' },
     { label: 'Care', value: 'Cold Wash Inside-Out, Hang Dry' },
   ],
+  kit: [
+    { label: 'Set Includes', value: 'Short-Sleeve Rashguard + No-Gi Shorts' },
+    { label: 'Top Fabric', value: '240 GSM Poly-Spandex Compression' },
+    { label: 'Shorts Fabric', value: '4-Way Stretch Ripstop + Velcro-Free Waistband' },
+    { label: 'Graphics', value: 'Full Sublimation (Zero Crack / Peel)' },
+    { label: 'Care', value: 'Cold Wash Inside-Out, Hang Dry' },
+  ],
 };
 
 const COLLECTION_LABELS = {
   core: '00 · Core Collection',
+  kits: 'Limited Edition · No-Gi Kits',
   ranked: '02 · IBJJF Ranked Series',
 };
 
@@ -34,6 +42,7 @@ const RAW_PRODUCTS = [
     id: 'apex-ls',
     collection: 'core',
     category: 'rashguard',
+    tags: ['new'],
     name: 'Apex Long Sleeve Rashguard',
     price: '$68',
     image: '/images/wulf_black_rashguard_product.jpg',
@@ -45,6 +54,7 @@ const RAW_PRODUCTS = [
     id: 'chevron-pink',
     collection: 'core',
     category: 'rashguard',
+    tags: ['new'],
     name: 'Chevron Pink Rashguard',
     price: '$64',
     image: '/images/wulf_black_pink_chevron_rashguard.jpg',
@@ -56,6 +66,7 @@ const RAW_PRODUCTS = [
     id: 'chevron-gold',
     collection: 'core',
     category: 'rashguard',
+    tags: ['sale'],
     name: 'Chevron Gold Rashguard',
     price: '$64',
     image: '/images/wulf_blue_yellow_chevron_rashguard.jpg',
@@ -67,6 +78,7 @@ const RAW_PRODUCTS = [
     id: 'vale-tudo-shorts',
     collection: 'core',
     category: 'shorts',
+    tags: ['sale'],
     name: 'Vale Tudo No-Gi Shorts',
     price: '$66',
     image: '/images/wulf_black_nogi_shorts_product.jpg',
@@ -78,6 +90,7 @@ const RAW_PRODUCTS = [
     id: 'pack-spats',
     collection: 'core',
     category: 'spats',
+    tags: ['new'],
     name: 'Pack Grappling Spats',
     price: '$74',
     image: '/images/wulf_black_white_accent_spats.jpg',
@@ -89,6 +102,7 @@ const RAW_PRODUCTS = [
     id: 'ranked-white',
     collection: 'ranked',
     category: 'rashguard',
+    tags: ['sale'],
     name: 'Competitor White Belt Rashguard',
     price: '$64',
     image: '/images/wulf_black_white_belt_rashguard.jpg',
@@ -100,6 +114,7 @@ const RAW_PRODUCTS = [
     id: 'ranked-blue',
     collection: 'ranked',
     category: 'rashguard',
+    tags: ['sale'],
     name: 'Competitor Blue Belt Rashguard',
     price: '$64',
     image: '/images/wulf_black_blue_belt_rashguard.jpg',
@@ -133,12 +148,37 @@ const RAW_PRODUCTS = [
     id: 'ranked-black',
     collection: 'ranked',
     category: 'rashguard',
+    tags: ['new'],
     name: 'Competitor Black Belt Rashguard',
     price: '$64',
     image: '/images/wulf_black_red_belt_rashguard.jpg',
     alt: 'Competitor Black Belt Rashguard',
     description:
       'IBJJF No-Gi compliant black belt ranked rashguard with crimson rank bar detail. Our flagship 240 GSM competition compression silhouette.',
+  },
+  {
+    id: 'blue-wave-kit',
+    collection: 'kits',
+    category: 'kit',
+    tags: ['new'],
+    name: 'Blue Ocean Wave No-Gi Kit',
+    price: '$118',
+    image: '/images/wulf_blue_wave_d39_nogi_kit.jpg',
+    alt: 'WULF Blue Ocean Wave No-Gi Kit featuring white-sleeved rashguard and matching wave-patterned grappling shorts',
+    description:
+      'Two-piece competition No-Gi set pairing a white-sleeve 240 GSM compression rashguard and matching 4-way stretch grappling shorts in our Blue Ocean Wave sublimated artwork.',
+  },
+  {
+    id: 'crane-peony-kit',
+    collection: 'kits',
+    category: 'kit',
+    tags: ['new'],
+    name: 'Crane & Peony No-Gi Kit',
+    price: '$118',
+    image: '/images/wulf_tengu_crane_nogi_kit.jpg',
+    alt: 'WULF Crane & Peony No-Gi Kit featuring matte-black sleeved rashguard and matching crane and peony grappling shorts',
+    description:
+      'Two-piece competition No-Gi set pairing a matte-black sleeve 240 GSM compression rashguard and matching 4-way stretch grappling shorts with midnight Crane & Peony sublimated graphics.',
   },
 ];
 
@@ -151,6 +191,7 @@ export const PRODUCTS = RAW_PRODUCTS.map((product) => {
 
   return {
     ...product,
+    tags: product.tags || [],
     collectionLabel: COLLECTION_LABELS[product.collection] || '',
     sizes: DEFAULT_SIZES,
     specs,
@@ -178,4 +219,5 @@ export const getRelatedProducts = (product, limit = 4) => {
 };
 
 export const CORE_PRODUCTS = getProductsByCollection('core');
+export const NO_GI_KITS = getProductsByCollection('kits');
 export const RANKED_PRODUCTS = getProductsByCollection('ranked');

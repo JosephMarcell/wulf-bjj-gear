@@ -1,7 +1,7 @@
 import { CORE_PRODUCTS } from '../data/products';
 import ProductCard from './ProductCard';
 
-export default function CoreCollection({ onQuickAdd, onSelectProduct }) {
+export default function CoreCollection({ onQuickAdd, onSelectProduct, onShopAll }) {
   return (
     <section
       id="rashguards"
@@ -38,12 +38,13 @@ export default function CoreCollection({ onQuickAdd, onSelectProduct }) {
       </div>
 
       <div className="flex justify-center pt-xl">
-        <a
-          href="#seasons"
+        <button
+          type="button"
+          onClick={() => onShopAll?.()}
           className="inline-flex items-center justify-center bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-2xl py-md rounded-none uppercase tracking-wider transition-all duration-state-change ease-state-change hover:bg-light-primary-container dark:hover:opacity-85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary"
         >
           <span className="font-label text-label-lg font-bold">Shop All</span>
-        </a>
+        </button>
       </div>
     </section>
   );

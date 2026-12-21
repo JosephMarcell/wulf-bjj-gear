@@ -2,8 +2,8 @@ export const SEASON_DROPS = [
   {
     id: 'new-shade',
     title: 'New Shade',
-    image: '/images/season_summer_lego.jpg',
-    alt: 'Summer Collection LEGO BJJ rashguard poster',
+    image: '/images/season_new_shade.jpg',
+    alt: 'Edo-period ukiyo-e painting of two sumo grapplers wearing WULF Crane & Peony and Blue Ocean Wave No-Gi rashguards and shorts',
     isIconCard: false,
   },
   {

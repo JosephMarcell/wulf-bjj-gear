@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import WulfLoader from './WulfLoader';
 import WulfWordmark from './WulfWordmark';
 
-export default function Hero() {
+export default function Hero({ onShopNow }) {
   const [introDone, setIntroDone] = useState(false);
   const [loopKey, setLoopKey] = useState(0);
   const videoRef = useRef(null);
@@ -71,12 +71,13 @@ export default function Hero() {
               Built for performance
             </h1>
             <div className={`pt-sm ${revealClass('delay-200')}`}>
-              <a
-                href="#rashguards"
+              <button
+                type="button"
+                onClick={() => onShopNow?.()}
                 className="inline-flex items-center justify-center bg-light-on-primary dark:bg-dark-primary text-light-primary dark:text-dark-on-primary px-xl py-md rounded-none uppercase tracking-wider transition-opacity duration-state-change ease-state-change hover:opacity-85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary dark:focus-visible:outline-dark-primary"
               >
                 <span className="font-label text-label-lg font-bold">SHOP NOW</span>
-              </a>
+              </button>
             </div>
           </div>
         </div>

@@ -25,6 +25,32 @@ const BJJ_GEAR_LETTERS = [
 ];
 
 /**
+ * Geometric wolf head emblem SVG.
+ */
+export function WulfEmblem({ className = '', ...props }) {
+  return (
+    <svg viewBox="0 0 32 32" className={className} aria-hidden="true" {...props}>
+      <path
+        fillRule="evenodd"
+        d="M30.0,17.52L23.5,14.11L25.93,13.69L20.42,11.49L20.79,6.81L15.56,10.69L9.25,12.56L7.89,14.67L2.0,16.96L3.31,19.2L5.88,21.07L12.1,21.45L15.74,25.19L25.28,17.89L30.0,17.85Z M14.06,12.84L12.14,15.51L9.57,14.95L13.97,12.8Z M15.93,6.81L11.68,11.12L15.14,10.09L15.88,9.53Z"
+      />
+    </svg>
+  );
+}
+
+/**
+ * Horizontal brand logo lockup (wolf emblem + WULF wordmark) shared by Header and Footer.
+ */
+export function WulfLogoLockup() {
+  return (
+    <>
+      <WulfEmblem className="w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16 fill-current shrink-0" />
+      <WulfWordmark className="h-4 sm:h-5 md:h-6 w-auto fill-current shrink-0" />
+    </>
+  );
+}
+
+/**
  * Heavy-weight italic angular wordmark for WULF and WULF BJJ GEAR.
  */
 export default function WulfWordmark({ full = false, className = '', ...props }) {

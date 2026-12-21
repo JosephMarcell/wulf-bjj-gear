@@ -1,3 +1,5 @@
+import { WulfLogoLockup } from './WulfWordmark';
+
 export default function Footer() {
   return (
     <footer
@@ -5,12 +7,13 @@ export default function Footer() {
       className="bg-light-inverse-surface dark:bg-dark-surface-container-lowest text-light-inverse-on-surface dark:text-dark-on-surface py-2xl border-t border-light-outline-variant dark:border-dark-outline-variant"
     >
       <div className="max-w-7xl mx-auto px-lg md:px-xl grid grid-cols-1 md:grid-cols-12 gap-xl">
-        <div className="md:col-span-6 flex flex-col gap-md">
-          <div className="inline-flex items-center gap-md">
-            <img src="/images/wulf_icon.svg" alt="WULF emblem" className="w-8 h-8 invert" />
-            <span className="font-headline text-headline-md text-light-inverse-on-surface dark:text-dark-on-surface uppercase">
-              WULF BJJ GEAR
-            </span>
+        <div className="md:col-span-6 flex flex-col items-start gap-md">
+          <div
+            className="inline-flex items-center justify-center gap-0 text-light-inverse-on-surface dark:text-dark-on-surface"
+            role="img"
+            aria-label="WULF BJJ GEAR"
+          >
+            <WulfLogoLockup />
           </div>
         </div>
 

@@ -1,6 +1,6 @@
 import { SEASON_DROPS } from '../data/seasons';
 
-export default function SeasonalReleases() {
+export default function SeasonalReleases({ onShopNow }) {
   return (
     <section
       id="seasons"
@@ -38,12 +38,13 @@ export default function SeasonalReleases() {
             <h3 className="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface text-center">
               {drop.title}
             </h3>
-            <a
-              href="#rashguards"
+            <button
+              type="button"
+              onClick={() => onShopNow?.()}
               className="mt-auto w-full inline-flex items-center justify-center bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-lg py-md rounded-none uppercase tracking-wider transition-all duration-state-change ease-state-change hover:bg-light-primary-container dark:hover:opacity-85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary"
             >
               <span className="font-label text-label-lg font-bold">Shop Now</span>
-            </a>
+            </button>
           </div>
         ))}
       </div>
