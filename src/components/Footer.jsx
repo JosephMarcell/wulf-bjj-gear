@@ -12,9 +12,6 @@ export default function Footer() {
               WULF BJJ GEAR
             </span>
           </div>
-          <p className="font-body text-body-md text-light-outline-variant dark:text-dark-on-surface-variant max-w-prose">
-            Minimalist monochrome grappling apparel built for discipline, durability, and quiet dominance on the mat.
-          </p>
         </div>
 
         <div className="md:col-span-3 flex flex-col gap-sm">
